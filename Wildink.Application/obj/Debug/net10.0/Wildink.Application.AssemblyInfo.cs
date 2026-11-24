@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Wildink.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7fb3fae175114292eeb1b134d03c1f4dd852c14")]
 [assembly: System.Reflection.AssemblyProductAttribute("Wildink.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Wildink.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

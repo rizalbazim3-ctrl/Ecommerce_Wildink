@@ -1,0 +1,16 @@
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\bin\Debug\net10.0\Wildink.Application.deps.json
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\bin\Debug\net10.0\Wildink.Application.dll
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\bin\Debug\net10.0\Wildink.Application.pdb
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\bin\Debug\net10.0\Wildink.Domain.dll
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\bin\Debug\net10.0\Wildink.Domain.pdb
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.csproj.AssemblyReference.cache
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.AssemblyInfoInputs.cache
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.AssemblyInfo.cs
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.csproj.CoreCompileInputs.cache
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.sourcelink.json
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink..0583F9B8.Up2Date
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.dll
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\refint\Wildink.Application.dll
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\Wildink.Application.pdb
+C:\practicingArea\DotNet(c#)\wildink\Wildink.Application\obj\Debug\net10.0\ref\Wildink.Application.dll

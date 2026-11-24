@@ -4,11 +4,11 @@ using System.Text;
 
 namespace Wildink.Domain.Entities
 {
-    internal class User
+    public class User
     {
-            public int Id { get; set; }
+        public int Id { get; set; }
 
-            public string Name { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
 
         public string Email { get; set; } = string.Empty;
 
@@ -16,7 +16,7 @@ namespace Wildink.Domain.Entities
 
         public string PasswordHash { get; set; } = string.Empty;
 
-            public string Role { get; set; } = "User";
+        public string Role { get; set; } = "User";
 
         public bool Status { get; set; } = true;
     }
