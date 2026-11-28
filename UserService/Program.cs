@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using UserService.Application.Interfaces.Repositories;
+using UserService.Application.Interfaces.Services;
+using UserService.Application.Services.Auth;
 using UserService.Infrastructure.Data;
+using UserService.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +19,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultString"
 //Registering DbContext
 builder.Services.AddDbContext<UserDbContext>(
     provider => provider.UseSqlServer(connectionString));
+
+//registering register service
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+//registering authService 
+builder.Services.AddScoped<IAuthService, AuthService>();
+
 
 var app = builder.Build();
 
