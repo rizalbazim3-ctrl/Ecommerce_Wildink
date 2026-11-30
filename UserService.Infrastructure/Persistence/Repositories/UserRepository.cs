@@ -5,9 +5,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using UserService.Application.Interfaces.Repositories;
 using UserService.Domain.Entities;
-using UserService.Infrastructure.Data;
+using UserService.Infrastructure.Persistence;
 
-namespace UserService.Infrastructure.Repositories
+namespace UserService.Infrastructure.Persistence.Repositories
 {
     public class UserRepository : IUserRepository
     {

@@ -5,7 +5,7 @@ using System.Text;
 using UserService.Domain.Entities;
 using UserService.Infrastructure.Data.Configurations;
 
-namespace UserService.Infrastructure.Data
+namespace UserService.Infrastructure.Persistence
 {
     public class UserDbContext : DbContext
     {

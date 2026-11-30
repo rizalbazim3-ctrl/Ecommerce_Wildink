@@ -15,11 +15,14 @@ namespace UserService.Application.Services.Auth
     public class AuthService : IAuthService
     {
         private readonly IUserRepository _userRepository;
-        public AuthService(IUserRepository userRepository)
+        private readonly IJwtTokenGenerator _jwtToken;
+        public AuthService(IUserRepository userRepository, IJwtTokenGenerator jwtToken)
         {
             _userRepository = userRepository;
+            _jwtToken = jwtToken;
         }
-        
+       
+
        public async Task RegisterAsync(RegisterDto dto)
         {
             var existingUser =await _userRepository.GetUserByEmailAsync(dto.Email);
@@ -63,7 +66,9 @@ namespace UserService.Application.Services.Auth
                 return "Incorrect Password";
             }
 
-            return "Login Successfull";
+            var token = _jwtToken.GenerateToken(existingUser!);
+
+            return token;
         }
 
     }

@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using UserService.Domain.Entities;
 
 namespace UserService.Application.Interfaces.Services
 {
-    internal interface IJwtTokenGenerator
+    public interface IJwtTokenGenerator
     {
+        string GenerateToken(User user);
     }
 }

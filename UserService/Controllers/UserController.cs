@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using UserService.Application.Dtos.Auth;
 using UserService.Application.Interfaces.Services;
@@ -42,7 +43,17 @@ namespace UserService.Api.Controllers
             {
                 return BadRequest("User Can't login");
             }
-            return Ok("Login Successfull");
+            return Ok(new {message = "Login Successfull",
+            token = result});
         }
+
+        [Authorize]
+        [HttpGet("profile")]
+        public async Task<IActionResult> getProfile()
+        {
+            return Ok("successful");
+        }
+
+
     }
 }
