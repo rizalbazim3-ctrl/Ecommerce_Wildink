@@ -53,7 +53,5 @@ namespace UserService.Api.Controllers
         {
             return Ok("successful");
         }
-
-
     }
 }
