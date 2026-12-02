@@ -1,0 +1,16 @@
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\bin\Debug\net10.0\ProductService.Application.deps.json
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\bin\Debug\net10.0\ProductService.Application.dll
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\bin\Debug\net10.0\ProductService.Application.pdb
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\bin\Debug\net10.0\ProductService.Domain.dll
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\bin\Debug\net10.0\ProductService.Domain.pdb
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.csproj.AssemblyReference.cache
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.AssemblyInfoInputs.cache
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.AssemblyInfo.cs
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.csproj.CoreCompileInputs.cache
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.sourcelink.json
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductS.46A6959E.Up2Date
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.dll
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\refint\ProductService.Application.dll
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ProductService.Application.pdb
+C:\practicingArea\DotNet(c#)\Wildink\ProductService.Application\obj\Debug\net10.0\ref\ProductService.Application.dll

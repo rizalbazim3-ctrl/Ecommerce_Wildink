@@ -1,5 +1,17 @@
 <Solution>
   <Folder Name="/Services/" />
+  <Folder Name="/Services/OrderService/">
+    <Project Path="OrderService.Api/OrderService.Api.csproj" Id="25e8b527-37b9-4ece-b145-bb9a909fecd6" />
+    <Project Path="OrderService.Application/OrderService.Application.csproj" Id="e363cd41-2f4a-4efb-857d-090b679b3109" />
+    <Project Path="OrderService.Domain/OrderService.Domain.csproj" Id="2e39872b-ccc9-4587-be41-15eacb03615b" />
+    <Project Path="OrderService.Infrastructure/OrderService.Infrastructure.csproj" Id="2d6bdfa8-7836-48eb-b90a-9c016971d650" />
+  </Folder>
+  <Folder Name="/Services/ProductService/">
+    <Project Path="ProductService.Application/ProductService.Application.csproj" Id="8c0369e1-e885-4f70-b7d0-b3092322f8fa" />
+    <Project Path="ProductService.Domain/ProductService.Domain.csproj" Id="012e1b83-b315-4dfa-849a-c618c5007e35" />
+    <Project Path="ProductService.Infrastructure/ProductService.Infrastructure.csproj" Id="2bec1e29-8842-4970-8cd7-1aa882bacff9" />
+    <Project Path="ProductService/ProductService.Api.csproj" Id="82f670eb-75fc-4f61-9ed8-a6ae574f32e3" />
+  </Folder>
   <Folder Name="/Services/UserService/">
     <Project Path="UserService.Application/UserService.Application.csproj" />
     <Project Path="UserService.Domain/UserService.Domain.csproj" />

@@ -1,0 +1,86 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using ProductService.Application.Dtos.Product;
+using ProductService.Application.Interfaces.Service;
+
+namespace ProductService.Api.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ProductsController : ControllerBase
+    {
+        private readonly IProductService _productService;
+        public ProductsController(IProductService productService)
+        {
+            _productService = productService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetProducts()
+        {
+            var products = await _productService.GetProductsAsync();
+
+            return Ok(products);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetProduct(Guid id)
+        {
+            var product = await _productService.GetOneProductAsync(id);
+
+            if (product == null)
+                return NotFound("Product not found");
+
+            return Ok(product);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreatedAtAction(CreateProductDto product)
+        {
+           await _productService.AddProductAsync(product);
+
+            return Ok("Product successfully added");
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdatingProduct(Guid id,UpdateProductDto product)
+        {
+            var UpdatedProduct = await _productService.UpdateProductAsync(id, product);
+
+            if(UpdatedProduct == null)
+            {
+                return NotFound(new Exception("Something is wrong"));
+            }
+
+            return Ok(UpdatedProduct);
+
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> SoftDelete(Guid id)
+        {
+            try
+            {
+                await _productService.SoftDeleteProductAsync(id);
+
+                return Ok("successfully deleted as a soft");
+            }catch(Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> HardDelete(Guid id)
+        {
+            try
+            {
+                await _productService.HardDeleteProductAsync(id);
+
+                return Ok("successfully deleted");
+            }catch(Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+    }
+}

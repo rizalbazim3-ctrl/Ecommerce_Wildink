@@ -20,6 +20,6 @@ namespace UserService.Infrastructure.Persistence
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfiguration(new UserConfiguration());
-        }
+        } 
     }
 }

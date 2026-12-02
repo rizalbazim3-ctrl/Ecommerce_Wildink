@@ -1,0 +1,13 @@
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\bin\Debug\net10.0\OrderService.Domain.deps.json
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\bin\Debug\net10.0\OrderService.Domain.dll
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\bin\Debug\net10.0\OrderService.Domain.pdb
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.AssemblyInfoInputs.cache
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.AssemblyInfo.cs
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.csproj.CoreCompileInputs.cache
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.sourcelink.json
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.dll
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\refint\OrderService.Domain.dll
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderService.Domain.pdb
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\ref\OrderService.Domain.dll
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Domain\obj\Debug\net10.0\OrderSer.691E6680.Up2Date
