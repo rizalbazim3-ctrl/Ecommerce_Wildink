@@ -1,5 +1,6 @@
 ﻿using Azure;
 using Microsoft.EntityFrameworkCore;
+using ProductService.Application.Dtos.Product;
 using ProductService.Application.Interfaces.Repositories;
 using ProductService.Domain.Entities;
 using System;
@@ -99,5 +100,40 @@ namespace ProductService.Infrastructure.Persistence.Repositories
 
             return false;
         }
+
+        //Search method
+        public async Task<List<Product>> SearchProductsAsync(string searchTerm)
+        {
+            var products = await _context.Products.Where(p => p.Title.Contains(searchTerm) && !p.IsDeleted).ToListAsync();
+
+            return products;
+        }
+
+        //filteringByCategory
+        public async Task<List<Product>> FilterProductsByCategoryAsync(int id)
+        {
+            var products = await _context.Products.Where(p => p.CategoryId == id && !p.IsDeleted).ToListAsync();
+
+            return products; 
+        }
+
+        //SortByPrice
+        public async Task<List<Product>> FilterProductByPriceAsync(decimal price)
+        {
+            var products = await _context.Products.Where(p => p.Price <= price && !p.IsDeleted).ToListAsync();
+
+            return products;
+        }
+
+        //pagination
+        public async Task<List<Product>> GetProductsByPageAsync(int PageNumber,int PageSize)
+        {
+            var products = await _context.Products.Where(p => !p.IsDeleted)
+                .OrderBy(p => p.Title).Skip((PageNumber - 1) * PageSize)
+                .Take(PageSize).ToListAsync();
+
+            return products;
+        }
+        
     }
 }

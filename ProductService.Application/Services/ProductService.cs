@@ -130,5 +130,38 @@ namespace ProductService.Application.Services
 
             return await _repository.HardDeleteProductAsync(id);
         }
+
+        public async Task<List<ProductResponseDto>> SearchProductsAsync(string searchTerm)
+        {
+            var products = await _repository.SearchProductsAsync(searchTerm);
+
+            var productDtos = _mapper.Map<List<ProductResponseDto>>(products);
+
+            return productDtos;
+        }
+
+        public async Task<List<ProductResponseDto>> FilterProductsByCategoryAsync(int id)
+        {
+            var products = await _repository.FilterProductsByCategoryAsync(id);
+
+            return _mapper.Map<List<ProductResponseDto>>(products);
+        }
+
+        public async Task<List<ProductResponseDto>> FilterProductByPriceAsync(decimal price)
+        {
+            var products = await _repository.FilterProductByPriceAsync(price);
+
+            return _mapper.Map<List<ProductResponseDto>>(products);
+        }
+
+        public async Task<List<ProductResponseDto>> GetProductsByPageAsync(int PageNumber,int PageSize)
+        {
+            var products = await _repository.GetProductsByPageAsync(PageNumber, PageSize);
+
+            if (PageNumber <= 0 || PageSize <= 0)
+                throw new ArgumentException("Invalid pagination parameters");
+
+            return _mapper.Map<List<ProductResponseDto>>(products);
+        }
     }
 }

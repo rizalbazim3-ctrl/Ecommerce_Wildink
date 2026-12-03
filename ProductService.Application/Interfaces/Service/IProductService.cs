@@ -14,5 +14,10 @@ namespace ProductService.Application.Interfaces.Service
         Task<ProductResponseDto?> UpdateProductAsync(Guid id, UpdateProductDto product);
         Task<bool> SoftDeleteProductAsync(Guid id);
         Task<bool> HardDeleteProductAsync(Guid id);
+
+        Task<List<ProductResponseDto>> SearchProductsAsync(string searchTerm);
+        Task<List<ProductResponseDto>> FilterProductsByCategoryAsync(int id);
+        Task<List<ProductResponseDto>> FilterProductByPriceAsync(decimal price);
+        Task<List<ProductResponseDto>> GetProductsByPageAsync(int PageNumber, int PageSize);
     }
 }

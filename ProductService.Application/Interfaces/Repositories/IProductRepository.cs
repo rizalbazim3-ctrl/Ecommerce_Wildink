@@ -14,5 +14,10 @@ namespace ProductService.Application.Interfaces.Repositories
             Task<Product?> UpdateProductAsync(Guid id ,Product product);
             Task<bool> SoftDeleteProductAsync(Guid id);
             Task<bool> HardDeleteProductAsync(Guid id);
+
+        Task<List<Product>> SearchProductsAsync(string searchTerm);
+        Task<List<Product>> FilterProductsByCategoryAsync(int id);
+        Task<List<Product>> FilterProductByPriceAsync(decimal price);
+        Task<List<Product>> GetProductsByPageAsync(int PageNumber,int PageSize);
     }
 }

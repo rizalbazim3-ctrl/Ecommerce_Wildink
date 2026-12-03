@@ -82,5 +82,36 @@ namespace ProductService.Api.Controllers
                 return NotFound(ex.Message);
             }
         }
+
+        [HttpGet("search")]
+        public async Task<IActionResult> SearchProducts([FromQuery] string searchTerm)
+        {
+                var products = await _productService.SearchProductsAsync(searchTerm);
+
+                return Ok(products);
+        }
+
+        [HttpGet("Category")]
+        public async Task<IActionResult> GetCategoryProducts([FromQuery] int id)
+        {
+            var products = await _productService.FilterProductsByCategoryAsync(id);
+
+            return Ok(products);
+        }
+
+        [HttpGet("sort")]
+        public async Task<IActionResult> GetFilteredProducts([FromQuery] decimal price)
+        {
+            var products = await  _productService.FilterProductByPriceAsync(price);
+
+            return Ok(products);
+        }
+        [HttpGet("pagination")]
+        public async Task<IActionResult> GetProductsByPageAsync([FromQuery] int PageNumber, [FromQuery] int PageSize)
+        {
+            var products = await _productService.GetProductsByPageAsync(PageNumber, PageSize);
+
+            return Ok(products);
+        }
     }
 }
