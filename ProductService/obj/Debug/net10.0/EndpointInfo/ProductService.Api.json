@@ -5,6 +5,31 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/ProductCart/by-ids": {
+      "get": {
+        "tags": [
+          "ProductCart"
+        ],
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Products": {
       "get": {
         "tags": [
@@ -378,6 +403,9 @@
     }
   },
   "tags": [
+    {
+      "name": "ProductCart"
+    },
     {
       "name": "Products"
     }

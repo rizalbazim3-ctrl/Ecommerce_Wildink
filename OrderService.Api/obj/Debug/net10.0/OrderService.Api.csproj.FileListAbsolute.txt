@@ -174,3 +174,5 @@ C:\practicingArea\DotNet(c#)\Wildink\OrderService.Api\bin\Debug\net10.0\OrderSer
 C:\practicingArea\DotNet(c#)\Wildink\OrderService.Api\bin\Debug\net10.0\OrderService.Application.pdb
 C:\practicingArea\DotNet(c#)\Wildink\OrderService.Api\bin\Debug\net10.0\OrderService.Infrastructure.pdb
 C:\practicingArea\DotNet(c#)\Wildink\OrderService.Api\bin\Debug\net10.0\OrderService.Domain.pdb
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Api\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\practicingArea\DotNet(c#)\Wildink\OrderService.Api\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll

@@ -22,7 +22,7 @@ namespace OrderService.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("OrderService.Domain.Entities.Cart", b =>
+            modelBuilder.Entity("OrderService.Domain.Entities.CartEntities.Cart", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -42,7 +42,7 @@ namespace OrderService.Infrastructure.Migrations
                     b.ToTable("Carts");
                 });
 
-            modelBuilder.Entity("OrderService.Domain.Entities.CartItem", b =>
+            modelBuilder.Entity("OrderService.Domain.Entities.CartEntities.CartItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -66,9 +66,49 @@ namespace OrderService.Infrastructure.Migrations
                     b.ToTable("CartItems");
                 });
 
-            modelBuilder.Entity("OrderService.Domain.Entities.CartItem", b =>
+            modelBuilder.Entity("OrderService.Domain.Entities.WishlistEntities.Wishlist", b =>
                 {
-                    b.HasOne("OrderService.Domain.Entities.Cart", "Cart")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Wishlists");
+                });
+
+            modelBuilder.Entity("OrderService.Domain.Entities.WishlistEntities.WishlistItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("WishlistId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WishlistId", "ProductId")
+                        .IsUnique();
+
+                    b.ToTable("WishlistItems");
+                });
+
+            modelBuilder.Entity("OrderService.Domain.Entities.CartEntities.CartItem", b =>
+                {
+                    b.HasOne("OrderService.Domain.Entities.CartEntities.Cart", "Cart")
                         .WithMany("CartItems")
                         .HasForeignKey("CartId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -77,9 +117,25 @@ namespace OrderService.Infrastructure.Migrations
                     b.Navigation("Cart");
                 });
 
-            modelBuilder.Entity("OrderService.Domain.Entities.Cart", b =>
+            modelBuilder.Entity("OrderService.Domain.Entities.WishlistEntities.WishlistItem", b =>
+                {
+                    b.HasOne("OrderService.Domain.Entities.WishlistEntities.Wishlist", "Wishlist")
+                        .WithMany("WishlistItems")
+                        .HasForeignKey("WishlistId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Wishlist");
+                });
+
+            modelBuilder.Entity("OrderService.Domain.Entities.CartEntities.Cart", b =>
                 {
                     b.Navigation("CartItems");
+                });
+
+            modelBuilder.Entity("OrderService.Domain.Entities.WishlistEntities.Wishlist", b =>
+                {
+                    b.Navigation("WishlistItems");
                 });
 #pragma warning restore 612, 618
         }

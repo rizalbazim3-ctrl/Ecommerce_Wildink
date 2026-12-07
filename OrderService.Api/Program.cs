@@ -1,5 +1,19 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
+using OrderService.Application.Interfaces.ExternalService;
+using OrderService.Application.Interfaces.Repositories.CartRepository;
+using OrderService.Application.Interfaces.Repositories.WishlistRepository;
+using OrderService.Application.Interfaces.Services.WishlistService;
+using OrderService.Application.Services;
+using OrderService.Application.Services.WishlistService;
+using OrderService.Infrastructure.ExternalService;
 using OrderService.Infrastructure.Persistence;
+using OrderService.Infrastructure.Persistence.Repositories.CartRepository;
+using OrderService.Infrastructure.Persistence.Repositories.WishlistRepository;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,12 +21,75 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+// Define JWT Bearer authentication
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Enter your JWT token"
+    });
+
+// Apply JWT authentication to API endpoints
+options.AddSecurityRequirement(document =>
+    new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
+});
+
+var jwtSettings = builder.Configuration.GetSection("JwtSettings");
+
+var secretKey = jwtSettings["SecretKey"] ??
+    throw new InvalidOperationException("JwtSecretKey is missing ");
+
+//Jwt configuration
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+
+            ValidIssuer = jwtSettings["Issuer"],
+            ValidAudience = jwtSettings["Audience"],
+
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(secretKey)),
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+
+builder.Services.AddAuthorization();
 
 //Registering DbContext
 builder.Services.AddDbContext<OrderDbContext>(
     options => options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultString")));
+
+//registering services
+builder.Services.AddScoped<ICartRepository,CartRepository>();
+builder.Services.AddScoped<ICartRepository,CartRepository>();
+
+//Registering HttpClient
+builder.Services.AddHttpClient<IProductServiceClient, ProductServiceClient>(
+    client =>
+    {
+        client.BaseAddress = new Uri(
+            builder.Configuration["ServiceUrls:ProductService"]!);
+    });
+
+
+//wishlist registratoin
+builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
+builder.Services.AddScoped<IWishlistService, WishlistService>();
 
 var app = builder.Build();
 
@@ -25,6 +102,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

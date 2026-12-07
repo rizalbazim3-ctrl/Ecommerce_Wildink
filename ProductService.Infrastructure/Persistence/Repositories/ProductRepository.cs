@@ -26,6 +26,8 @@ namespace ProductService.Infrastructure.Persistence.Repositories
                 .Where(p => !p.IsDeleted)
                 .ToListAsync();
 
+            
+
             return products;
         }
         public async Task<Product?> GetOneProductAsync(Guid id)
@@ -134,6 +136,14 @@ namespace ProductService.Infrastructure.Persistence.Repositories
 
             return products;
         }
-        
+
+        //cart product
+        public async Task<List<Product>> GetProductsByIdsAsync(List<Guid> productIds)
+        {
+            var products = await _context.Products.Where(p => productIds.Contains(p.Id)
+            && !p.IsDeleted).ToListAsync();
+
+            return products;
+        }
     }
 }

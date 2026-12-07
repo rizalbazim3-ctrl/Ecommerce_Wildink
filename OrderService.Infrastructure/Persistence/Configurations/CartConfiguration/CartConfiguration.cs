@@ -1,11 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OrderService.Domain.Entities;
+using OrderService.Domain.Entities.CartEntities;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace OrderService.Infrastructure.Persistence.Configurations
+namespace OrderService.Infrastructure.Persistence.Configurations.CartConfiguration
 {
     public class CartConfiguration : IEntityTypeConfiguration<Cart>
     {
@@ -23,5 +24,6 @@ namespace OrderService.Infrastructure.Persistence.Configurations
                 .WithOne(c => c.Cart)
                 .OnDelete(DeleteBehavior.Restrict);
         }
+
     }
 }

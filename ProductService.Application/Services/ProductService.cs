@@ -163,5 +163,18 @@ namespace ProductService.Application.Services
 
             return _mapper.Map<List<ProductResponseDto>>(products);
         }
+
+        //cart product
+        public async Task<List<ProductResponseDto>> GetProductsByIdsAsync(List<Guid> productIds)
+        {
+            if(productIds == null || productIds.Count == 0)
+            {
+                throw new ArgumentException("product Ids are required");
+            }
+
+            var products = await _repository.GetProductsByIdsAsync(productIds);
+
+            return _mapper.Map<List<ProductResponseDto>>(products);
+        }
     }
 }

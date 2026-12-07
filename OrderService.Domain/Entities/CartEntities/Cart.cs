@@ -1,8 +1,8 @@
-﻿    using System;
-    using System.Collections.Generic;
-    using System.Text;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-    namespace OrderService.Domain.Entities
+namespace OrderService.Domain.Entities.CartEntities
     {
         public class Cart
         {

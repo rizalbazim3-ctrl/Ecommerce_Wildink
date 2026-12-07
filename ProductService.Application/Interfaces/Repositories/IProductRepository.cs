@@ -19,5 +19,9 @@ namespace ProductService.Application.Interfaces.Repositories
         Task<List<Product>> FilterProductsByCategoryAsync(int id);
         Task<List<Product>> FilterProductByPriceAsync(decimal price);
         Task<List<Product>> GetProductsByPageAsync(int PageNumber,int PageSize);
+
+
+        //product cart items
+        Task<List<Product>> GetProductsByIdsAsync(List<Guid> productIds);
     }
 }
