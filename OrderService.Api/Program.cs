@@ -5,13 +5,17 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using OrderService.Application.Interfaces.ExternalService;
 using OrderService.Application.Interfaces.Repositories.CartRepository;
+using OrderService.Application.Interfaces.Repositories.OrderRepository;
 using OrderService.Application.Interfaces.Repositories.WishlistRepository;
+using OrderService.Application.Interfaces.Services.OrderService;
 using OrderService.Application.Interfaces.Services.WishlistService;
 using OrderService.Application.Services;
+using OrderService.Application.Services.OrderServices;
 using OrderService.Application.Services.WishlistService;
 using OrderService.Infrastructure.ExternalService;
 using OrderService.Infrastructure.Persistence;
 using OrderService.Infrastructure.Persistence.Repositories.CartRepository;
+using OrderService.Infrastructure.Persistence.Repositories.OrderRepository;
 using OrderService.Infrastructure.Persistence.Repositories.WishlistRepository;
 using System.Text;
 
@@ -87,9 +91,13 @@ builder.Services.AddHttpClient<IProductServiceClient, ProductServiceClient>(
     });
 
 
-//wishlist registratoin
+//wishlist registration
 builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
 builder.Services.AddScoped<IWishlistService, WishlistService>();
+
+//order registration
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<IOrderService, OrderServices>();
 
 var app = builder.Build();
 
