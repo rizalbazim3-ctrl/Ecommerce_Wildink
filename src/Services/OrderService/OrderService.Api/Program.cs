@@ -7,9 +7,11 @@ using OrderService.Application.Interfaces.ExternalService;
 using OrderService.Application.Interfaces.Repositories.CartRepository;
 using OrderService.Application.Interfaces.Repositories.OrderRepository;
 using OrderService.Application.Interfaces.Repositories.WishlistRepository;
+using OrderService.Application.Interfaces.Services.CartService;
 using OrderService.Application.Interfaces.Services.OrderService;
 using OrderService.Application.Interfaces.Services.WishlistService;
 using OrderService.Application.Services;
+using OrderService.Application.Services.CartService;
 using OrderService.Application.Services.OrderServices;
 using OrderService.Application.Services.WishlistService;
 using OrderService.Infrastructure.ExternalService;
@@ -80,7 +82,7 @@ builder.Services.AddDbContext<OrderDbContext>(
 
 //registering services
 builder.Services.AddScoped<ICartRepository,CartRepository>();
-builder.Services.AddScoped<ICartRepository,CartRepository>();
+builder.Services.AddScoped<ICartService,CartService>();
 
 //Registering HttpClient
 builder.Services.AddHttpClient<IProductServiceClient, ProductServiceClient>(
