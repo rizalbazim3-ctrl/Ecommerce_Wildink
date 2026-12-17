@@ -11,5 +11,6 @@ namespace UserService.Application.Interfaces.Services
     {
         Task RegisterAsync(RegisterDto dto);
         Task<string> LoginAsync(LoginDto dto);
+        Task<string> AdminLoginAsync(LoginDto dto);
     }
 }

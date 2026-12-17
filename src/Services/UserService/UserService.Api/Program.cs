@@ -5,6 +5,7 @@ using Microsoft.OpenApi;
 using System.Text;
 using UserService.Application.Interfaces.Repositories;
 using UserService.Application.Interfaces.Services;
+using UserService.Application.Services.Admin;
 using UserService.Application.Services.Auth;
 using UserService.Infrastructure.Persistence;
 using UserService.Infrastructure.Persistence.Repositories;
@@ -92,6 +93,10 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 //registering authService 
 builder.Services.AddScoped<IAuthService, AuthService>();
+
+//registering adminService and repository
+builder.Services.AddScoped<IAdminRepository, AdminRepository>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 
 //registering jwtToken
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
