@@ -28,28 +28,33 @@ namespace UserService.Api.Controllers
             }
         }
 
+        [AllowAnonymous]
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
             var result = await _authService.LoginAsync(dto);
-            if(result == "Email Not Exists")
+
+            if (result == "Email Not Exists" || result == "Incorrect Password")
             {
-                return BadRequest("Email Not Exists");
+                return Unauthorized("Invalid credentials");
             }
-            else if(result == "Incorrect Password")
+
+            if (result == "User Can't login" || result == "Access Denied")
             {
-                return BadRequest("Incorrect Password");
-            }else if(result == "User Can't login")
-            {
-                return BadRequest("User Can't login");
+                return StatusCode(403, "Access Denied");
             }
-            return Ok(new {message = "Login Successfull",
-            token = result});
+
+            return Ok(new
+            {
+                message = "Login Successful",
+                role = "User",
+                token = result
+            });
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpGet("profile")]
-        public async Task<IActionResult> getProfile()
+        public IActionResult getProfile()
         {
             return Ok("successful");
         }

@@ -21,9 +21,34 @@ namespace UserService.Application.Services.Auth
             _userRepository = userRepository;
             _jwtToken = jwtToken;
         }
-       
+        private async Task<string> AuthenticateAsync(LoginDto dto, string? requiredRole = null)
+        {
+            var existingUser = await _userRepository
+                .GetUserByEmailAsync(dto.Email);
 
-       public async Task RegisterAsync(RegisterDto dto)
+            if (existingUser == null)
+                return "Email Not Exists";
+
+            if (!existingUser.Status)
+                return "User Can't login";
+
+            var hashPassword = new PasswordHasher<User>();
+
+            var result = hashPassword.VerifyHashedPassword(
+                existingUser,
+                existingUser.PasswordHash,
+                dto.Password);
+
+            if (result == PasswordVerificationResult.Failed)
+                return "Incorrect Password";
+
+            if (requiredRole != null && existingUser.Role != requiredRole)
+                return "Access Denied";
+
+            return _jwtToken.GenerateToken(existingUser);
+        }
+
+        public async Task RegisterAsync(RegisterDto dto)
         {
             var existingUser =await _userRepository.GetUserByEmailAsync(dto.Email);
 
@@ -45,30 +70,14 @@ namespace UserService.Application.Services.Auth
             await _userRepository.StoreUserAsync(user);
 
         }
-        public async Task<string> LoginAsync(LoginDto dto)
+        public Task<string> LoginAsync(LoginDto dto)
         {
-            var existingUser = await _userRepository.GetUserByEmailAsync(dto.Email);
-            if(existingUser == null)
-            {
-                return "Email Not Exists";
-            }
-            if (!existingUser.Status)
-            {
-                return "User Can't login";
-            }
-            var hashPassword = new PasswordHasher<User>();
-            var result = hashPassword.VerifyHashedPassword(
-                existingUser!,
-                existingUser!.PasswordHash,
-                dto.Password);
-            if(result == PasswordVerificationResult.Failed)
-            {
-                return "Incorrect Password";
-            }
+            return AuthenticateAsync(dto,"User");
+        }
 
-            var token = _jwtToken.GenerateToken(existingUser!);
-
-            return token;
+        public Task<string> AdminLoginAsync(LoginDto dto)
+        {
+            return AuthenticateAsync(dto,"Admin");
         }
 
     }
