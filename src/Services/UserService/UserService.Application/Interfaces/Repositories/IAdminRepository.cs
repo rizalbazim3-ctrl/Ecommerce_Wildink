@@ -14,5 +14,10 @@ namespace UserService.Application.Interfaces.Repositories
         Task<User?> GetUserByEmailAsync(string email);
 
         Task<bool> UpdateUserStatusAsync(Guid id, bool status);
+
+        Task<int> GetRegisteredUsersCountAsync();
+
+        //OrderService needed data
+        Task<List<User>> GetUsersByIdsAsync(List<Guid> userIds);
     }
 }

@@ -26,25 +26,19 @@ namespace UserService.Api.Controllers
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            var result = await _authService.AdminLoginAsync(dto);
-            if (result == "Email Not Exists")
+            try
             {
-                return BadRequest("Email Not Exists");
+                var result = await _authService.AdminLoginAsync(dto);
+
+                return Ok(result);
             }
-            else if (result == "Incorrect Password")
+            catch (UnauthorizedAccessException ex)
             {
-                return BadRequest("Incorrect Password");
+                return Unauthorized(new
+                {
+                    message = ex.Message
+                });
             }
-            else if (result == "User Can't login" || result == "Access Denied")
-            {
-                return StatusCode(403, "Access Denied");
-            }
-            return Ok(new
-            {
-                message = "Login Successfull",
-                role = "Admin",
-                token = result
-            });
         }
 
         [HttpGet("users")]
@@ -58,7 +52,7 @@ namespace UserService.Api.Controllers
         [HttpGet("users/{id:guid}")]
         public async Task<IActionResult> GetUserByIdAsync(Guid id)
         {
-            var user = _adminservice.GetUserByIdAsync(id);
+            var user = await _adminservice.GetUserByIdAsync(id);
             if (user == null)
                 return NotFound("User not found");
 
@@ -68,7 +62,7 @@ namespace UserService.Api.Controllers
         [HttpGet("user/email")]
         public async Task<IActionResult> GetUserByEmailAsync([FromQuery] string email)
         {
-            var user = _adminservice.GetUserByEmailAsync(email);
+            var user = await _adminservice.GetUserByEmailAsync(email);
             if (user == null)
                 return NotFound("User not found");
             return Ok(user);
@@ -83,6 +77,32 @@ namespace UserService.Api.Controllers
                 return BadRequest("Unable to update user status");
 
             return Ok(new { message = "Successfully updated" });
+        }
+
+        [HttpGet("users/count")]
+        public async Task<IActionResult> GetRegisteredUsersCountAsync()
+        {
+            var count = await _adminservice.GetRegisteredUsersCountAsync();
+
+            return Ok(new
+            {
+                TotalUsers = count
+            });
+        }
+
+        //OrderService needed data
+        [HttpPost("users/batch")]
+        public async Task<IActionResult> GetUsersByIdsAsync([FromBody] List<Guid> userIds)
+        {
+            if (userIds == null || userIds.Count == 0)
+                return BadRequest("User IDs are required");
+
+            if (userIds.Count > 100)
+                return BadRequest("Maximum 100 user IDs allowed");
+
+            var users = await _adminservice.GetUsersByIdsAsync(userIds);
+
+            return Ok(users);
         }
     }
 }

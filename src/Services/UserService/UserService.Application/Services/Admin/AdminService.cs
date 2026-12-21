@@ -78,5 +78,24 @@ namespace UserService.Application.Services.Admin
         {
             return await _repository.UpdateUserStatusAsync(id, status);
         }
+
+        public async Task<int> GetRegisteredUsersCountAsync()
+        {
+            return await _repository.GetRegisteredUsersCountAsync();
+        }
+
+        //OrderService needed data
+        public async Task<List<UserSummaryDto>> GetUsersByIdsAsync(List<Guid> userIds)
+        {
+            var users = await _repository.GetUsersByIdsAsync(userIds);
+
+            return users.Select(u => new UserSummaryDto
+            {
+                UserId = u.Id,
+                Name = u.Name,
+                Email = u.Email
+            }).ToList();
+        }
+
     }
 }

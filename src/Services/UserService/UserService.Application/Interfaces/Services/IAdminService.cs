@@ -15,5 +15,10 @@ namespace UserService.Application.Interfaces.Services
         Task<UserResponseDto?> GetUserByEmailAsync(string email);
 
         Task<bool> UpdateUserStatusAsync(Guid id, bool status);
+
+        Task<int> GetRegisteredUsersCountAsync();
+
+        //OrderService needed data
+        Task<List<UserSummaryDto>> GetUsersByIdsAsync(List<Guid> userIds);
     }
 }

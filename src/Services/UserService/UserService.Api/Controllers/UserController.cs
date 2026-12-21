@@ -32,24 +32,19 @@ namespace UserService.Api.Controllers
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            var result = await _authService.LoginAsync(dto);
-
-            if (result == "Email Not Exists" || result == "Incorrect Password")
+            try
             {
-                return Unauthorized("Invalid credentials");
+                var result = await _authService.LoginAsync(dto);
+
+                return Ok(result);
             }
-
-            if (result == "User Can't login" || result == "Access Denied")
+            catch (UnauthorizedAccessException ex)
             {
-                return StatusCode(403, "Access Denied");
+                return Unauthorized(new
+                {
+                    message = ex.Message
+                });
             }
-
-            return Ok(new
-            {
-                message = "Login Successful",
-                role = "User",
-                token = result
-            });
         }
 
         [Authorize(Roles = "User")]
@@ -57,6 +52,37 @@ namespace UserService.Api.Controllers
         public IActionResult getProfile()
         {
             return Ok("successful");
+        }
+
+        [AllowAnonymous]
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken(RefreshTokenRequestDto dto)
+        {
+            try
+            {
+                var result = await _authService.RefreshTokenAsync(dto);
+
+                return Ok(result);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new
+                {
+                    message = ex.Message
+                });
+            }
+        }
+
+        [AllowAnonymous]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout(RefreshTokenRequestDto dto)
+        {
+            await _authService.LogoutAsync(dto);
+
+            return Ok(new
+            {
+                message = "Successfully logged out"
+            });
         }
     }
 }
