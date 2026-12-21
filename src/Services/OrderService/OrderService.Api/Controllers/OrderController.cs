@@ -16,7 +16,7 @@ namespace OrderService.Api.Controllers
             _service = service;
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpGet]
         public async Task<IActionResult> GetOrders()
         {
@@ -30,7 +30,7 @@ namespace OrderService.Api.Controllers
             return Ok(orders);
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpPost]
         public async Task<IActionResult> AddOrder([FromBody]CreateOrderDto dto )
         {
@@ -51,7 +51,7 @@ namespace OrderService.Api.Controllers
             }
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpPost("{orderId:guid}/cancel")]
         public async Task<IActionResult> CancelOrder(Guid orderId)
         {

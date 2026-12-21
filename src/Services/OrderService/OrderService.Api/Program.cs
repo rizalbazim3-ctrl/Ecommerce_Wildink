@@ -10,8 +10,10 @@ using OrderService.Application.Interfaces.Repositories.WishlistRepository;
 using OrderService.Application.Interfaces.Services.CartService;
 using OrderService.Application.Interfaces.Services.OrderService;
 using OrderService.Application.Interfaces.Services.WishlistService;
+using OrderService.Application.Mapping;
 using OrderService.Application.Services;
 using OrderService.Application.Services.CartService;
+using OrderService.Application.Services.OrderService;
 using OrderService.Application.Services.OrderServices;
 using OrderService.Application.Services.WishlistService;
 using OrderService.Infrastructure.ExternalService;
@@ -92,6 +94,15 @@ builder.Services.AddHttpClient<IProductServiceClient, ProductServiceClient>(
             builder.Configuration["ServiceUrls:ProductService"]!);
     });
 
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddHttpClient<IUserServiceClient, UserServiceClient>(
+    client =>
+    {
+        client.BaseAddress = new Uri(
+            builder.Configuration["ServiceUrls:UserService"]!);
+    });
+
 
 //wishlist registration
 builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
@@ -100,6 +111,14 @@ builder.Services.AddScoped<IWishlistService, WishlistService>();
 //order registration
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderService, OrderServices>();
+
+//adminOrder registering 
+builder.Services.AddScoped<IAdminOrderRepository, AdminOrderRepository>();
+builder.Services.AddScoped<IAdminOrderService, AdminOrderService>();
+
+builder.Services.AddAutoMapper(
+    cfg => { },
+    typeof(AdminOrderMapping).Assembly);
 
 var app = builder.Build();
 
