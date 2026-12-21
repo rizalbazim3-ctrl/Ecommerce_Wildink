@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using ProductService.Application.Dtos.Product;
 using ProductService.Application.Interfaces.Service;
 
@@ -22,7 +23,7 @@ namespace ProductService.Api.Controllers
             return Ok(products);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetProduct(Guid id)
         {
             var product = await _productService.GetOneProductAsync(id);
@@ -33,6 +34,7 @@ namespace ProductService.Api.Controllers
             return Ok(product);
         }
 
+        [Authorize(Roles ="Admin")]
         [HttpPost]
         public async Task<IActionResult> CreatedAtAction(CreateProductDto product)
         {
@@ -41,7 +43,8 @@ namespace ProductService.Api.Controllers
             return Ok("Product successfully added");
         }
 
-        [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id:guid}")]
         public async Task<IActionResult> UpdatingProduct(Guid id,UpdateProductDto product)
         {
             var UpdatedProduct = await _productService.UpdateProductAsync(id, product);
@@ -55,7 +58,8 @@ namespace ProductService.Api.Controllers
 
         }
 
-        [HttpDelete]
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("{id:guid}/soft")]
         public async Task<IActionResult> SoftDelete(Guid id)
         {
             try
@@ -69,7 +73,8 @@ namespace ProductService.Api.Controllers
             }
         }
 
-        [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("{id:guid}/hard")]
         public async Task<IActionResult> HardDelete(Guid id)
         {
             try
@@ -110,6 +115,28 @@ namespace ProductService.Api.Controllers
         public async Task<IActionResult> GetProductsByPageAsync([FromQuery] int PageNumber, [FromQuery] int PageSize)
         {
             var products = await _productService.GetProductsByPageAsync(PageNumber, PageSize);
+
+            return Ok(products);
+        }
+
+        //admindashboard
+        [Authorize(Roles = "Admin")]
+        [HttpGet("count")]
+        public async Task<IActionResult> GetTotalBooksCountAsync()
+        {
+            var count = await _productService.GetTotalBooksCountAsync();
+
+            return Ok(new
+            {
+                TotalBooks = count
+            });
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("low-stock")]
+        public async Task<IActionResult> GetLowStockBooksAsync()
+        {
+            var products = await _productService.GetLowStockBooksAsync();
 
             return Ok(products);
         }

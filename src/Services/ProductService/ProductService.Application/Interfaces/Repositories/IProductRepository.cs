@@ -20,6 +20,9 @@ namespace ProductService.Application.Interfaces.Repositories
         Task<List<Product>> FilterProductByPriceAsync(decimal price);
         Task<List<Product>> GetProductsByPageAsync(int PageNumber,int PageSize);
 
+        //adminDashboard
+        Task<int> GetTotalBooksCountAsync();
+        Task<List<Product>> GetLowStockBooksAsync(int threshold);
 
         //product cart items
         Task<List<Product>> GetProductsByIdsAsync(List<Guid> productIds);

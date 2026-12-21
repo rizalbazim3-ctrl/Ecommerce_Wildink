@@ -24,10 +24,9 @@ namespace ProductService.Infrastructure.Persistence.Repositories
         {
             var products = await _context.Products
                 .Where(p => !p.IsDeleted)
+                .AsNoTracking()
                 .ToListAsync();
-
-            
-
+    
             return products;
         }
         public async Task<Product?> GetOneProductAsync(Guid id)
@@ -80,7 +79,11 @@ namespace ProductService.Infrastructure.Persistence.Repositories
                 return false;
             }
 
-            product.IsDeleted = true;
+            if (product.IsDeleted == true)
+                product.IsDeleted = false;
+
+            if (product.IsDeleted == false)
+                product.IsDeleted = true;
 
             await _context.SaveChangesAsync();
 
@@ -145,5 +148,22 @@ namespace ProductService.Infrastructure.Persistence.Repositories
 
             return products;
         }
+
+        //admindashboard
+        public async Task<int> GetTotalBooksCountAsync()
+        {
+            return await _context.Products
+                .CountAsync(p => !p.IsDeleted);
+        }
+
+        public async Task<List<Product>> GetLowStockBooksAsync(int threshold)
+        {
+            return await _context.Products
+                .AsNoTracking()
+                .Where(p => !p.IsDeleted && p.Stock <= threshold)
+                .OrderBy(p => p.Stock)
+                .ToListAsync();
+        }
+
     }
 }
