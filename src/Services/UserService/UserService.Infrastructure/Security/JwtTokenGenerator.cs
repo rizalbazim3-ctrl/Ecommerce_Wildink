@@ -19,14 +19,14 @@ namespace UserService.Infrastructure.Security
         {
             _jwtSettings = jwtSettings.Value;
         }
-        public string GenerateToken(User user)
+        public (string Token, DateTime ExpiresAt) GenerateToken(User user)
         {
             var claims = new[]
             {
-                new Claim(ClaimTypes.NameIdentifier,user.Id.ToString()),
-                new Claim(ClaimTypes.Email,user.Email),
-                new Claim(ClaimTypes.Role,user.Role)
-            };
+        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+        new Claim(ClaimTypes.Email, user.Email),
+        new Claim(ClaimTypes.Role, user.Role)
+    };
 
             var Key = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(_jwtSettings.SecretKey));
@@ -34,6 +34,7 @@ namespace UserService.Infrastructure.Security
             var Credentials = new SigningCredentials(
                 Key,
                 SecurityAlgorithms.HmacSha256);
+
             var Token = new JwtSecurityToken(
                 _jwtSettings.Issuer,
                 _jwtSettings.Audience,
@@ -44,7 +45,7 @@ namespace UserService.Infrastructure.Security
 
             var TokenHandler = new JwtSecurityTokenHandler();
 
-            return TokenHandler.WriteToken(Token);
+            return (TokenHandler.WriteToken(Token), Token.ValidTo);
         }
     }
 }

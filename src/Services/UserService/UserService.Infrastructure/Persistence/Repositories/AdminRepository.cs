@@ -55,5 +55,20 @@ namespace UserService.Infrastructure.Persistence.Repositories
 
             return true;
         }
+
+        public async Task<int> GetRegisteredUsersCountAsync()
+        {
+            return await _context.Users
+                .CountAsync(u => u.Role == "User");
+        }
+
+        //OrderService needed data
+        public async Task<List<User>> GetUsersByIdsAsync(List<Guid> userIds)
+        {
+            return await _context.Users
+                .AsNoTracking()
+                .Where(u => userIds.Contains(u.Id))
+                .ToListAsync();
+        }
     }
 }

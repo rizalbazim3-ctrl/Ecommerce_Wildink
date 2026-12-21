@@ -100,6 +100,8 @@ builder.Services.AddScoped<IAdminService, AdminService>();
 
 //registering jwtToken
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+builder.Services.AddScoped<IRefreshTokenGenerator, RefreshTokenGenerator>();
+builder.Services.AddScoped<IRefreshTokenRepository,RefreshTokenRepository>();
 
 
 var app = builder.Build();
