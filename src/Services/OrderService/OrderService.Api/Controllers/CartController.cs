@@ -18,7 +18,7 @@ namespace OrderService.Api.Controllers
         {
             _cartService = cartService;
         }
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpGet]
         public async Task<IActionResult> GetCartItems() {
 
@@ -32,7 +32,7 @@ namespace OrderService.Api.Controllers
             return Ok(cart);
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpPost("items")]
         public async Task<IActionResult> AddCartItem(AddToCartDto cart)
         {
@@ -52,7 +52,7 @@ namespace OrderService.Api.Controllers
             return Ok("Successfully added");
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpPut("items")]
         public async Task<IActionResult> UpdateCartQuantity(UpdateCartQuantityDto cart)
         {
@@ -70,7 +70,7 @@ namespace OrderService.Api.Controllers
             return Ok("Cart quantity updated successfully.");
         }
 
-        [Authorize]
+        [Authorize(Roles ="User")]
         [HttpDelete("items/{productId:guid}")]
         public async Task<IActionResult> RemoveCartItem(Guid productId)
         {

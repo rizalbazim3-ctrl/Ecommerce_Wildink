@@ -16,7 +16,7 @@ namespace OrderService.Api.Controllers
             _service = service;
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpGet]
         public async Task<IActionResult> GetWishlist()
         {
@@ -30,7 +30,7 @@ namespace OrderService.Api.Controllers
             return Ok(products);
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpPost]
         public async Task<IActionResult> AddWishlistItem(AddToWishlistDto dto)
         {
@@ -49,7 +49,7 @@ namespace OrderService.Api.Controllers
             return NotFound();
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpDelete]
         public async Task<IActionResult> RemoveWishlist(Guid productId)
         {
