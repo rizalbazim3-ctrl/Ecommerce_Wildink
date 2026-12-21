@@ -7,6 +7,6 @@ namespace UserService.Application.Interfaces.Services
 {
     public interface IJwtTokenGenerator
     {
-        string GenerateToken(User user);
+        (string Token, DateTime ExpiresAt) GenerateToken(User user);
     }
 }

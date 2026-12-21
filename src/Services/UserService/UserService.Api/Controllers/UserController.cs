@@ -28,30 +28,61 @@ namespace UserService.Api.Controllers
             }
         }
 
+        [AllowAnonymous]
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            var result = await _authService.LoginAsync(dto);
-            if(result == "Email Not Exists")
+            try
             {
-                return BadRequest("Email Not Exists");
+                var result = await _authService.LoginAsync(dto);
+
+                return Ok(result);
             }
-            else if(result == "Incorrect Password")
+            catch (UnauthorizedAccessException ex)
             {
-                return BadRequest("Incorrect Password");
-            }else if(result == "User Can't login")
-            {
-                return BadRequest("User Can't login");
+                return Unauthorized(new
+                {
+                    message = ex.Message
+                });
             }
-            return Ok(new {message = "Login Successfull",
-            token = result});
         }
 
-        [Authorize]
+        [Authorize(Roles = "User")]
         [HttpGet("profile")]
-        public async Task<IActionResult> getProfile()
+        public IActionResult getProfile()
         {
             return Ok("successful");
+        }
+
+        [AllowAnonymous]
+        [HttpPost("refresh-token")]
+        public async Task<IActionResult> RefreshToken(RefreshTokenRequestDto dto)
+        {
+            try
+            {
+                var result = await _authService.RefreshTokenAsync(dto);
+
+                return Ok(result);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Unauthorized(new
+                {
+                    message = ex.Message
+                });
+            }
+        }
+
+        [AllowAnonymous]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout(RefreshTokenRequestDto dto)
+        {
+            await _authService.LogoutAsync(dto);
+
+            return Ok(new
+            {
+                message = "Successfully logged out"
+            });
         }
     }
 }

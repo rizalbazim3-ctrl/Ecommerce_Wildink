@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+.git/
+**/*.user
+**/*.suo
+**/.env
+**/.env.*
+.postman/
+postman/
+dir
