@@ -70,10 +70,8 @@ namespace ProductService.Application.Services
         {
             var item = await _repository.GetOneProductAsync(id);
 
-            if(item == null)
-            {
-                throw new Exception("Product not found");
-            }
+            if (item == null)
+                return null;
 
             if (string.IsNullOrWhiteSpace(product.Title))
             {
@@ -156,12 +154,27 @@ namespace ProductService.Application.Services
 
         public async Task<List<ProductResponseDto>> GetProductsByPageAsync(int PageNumber,int PageSize)
         {
-            var products = await _repository.GetProductsByPageAsync(PageNumber, PageSize);
-
             if (PageNumber <= 0 || PageSize <= 0)
                 throw new ArgumentException("Invalid pagination parameters");
 
+            var products = await _repository.GetProductsByPageAsync(PageNumber, PageSize);
+
             return _mapper.Map<List<ProductResponseDto>>(products);
+        }
+
+        //admindashboard
+        public async Task<int> GetTotalBooksCountAsync()
+        {
+            return await _repository.GetTotalBooksCountAsync();
+        }
+
+        public async Task<List<LowBookStockDto>> GetLowStockBooksAsync()
+        {
+            const int threshold = 5;
+
+            var products = await _repository.GetLowStockBooksAsync(threshold);
+
+            return _mapper.Map<List<LowBookStockDto>>(products);
         }
 
         //cart product
