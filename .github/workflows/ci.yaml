@@ -31,3 +31,20 @@ jobs:
 
       - name: Build solution
         run: dotnet build Ecommerce_Wildink.slnx --configuration Release --no-restore
+
+  docker-build:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+
+      - name: Build UserService image
+        run: docker build -f src/Services/UserService/UserService.Api/Dockerfile -t wildink-user-service .
+
+      - name: Build ProductService image
+        run: docker build -f src/Services/ProductService/ProductService.Api/Dockerfile -t wildink-product-service .
+
+      - name: Build OrderService image
+        run: docker build -f src/Services/OrderService/OrderService.Api/Dockerfile -t wildink-order-service .
