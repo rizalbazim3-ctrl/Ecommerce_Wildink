@@ -66,7 +66,7 @@ namespace UserService.Application.Services.Auth
             };
         }
 
-        //loginauthenticationg
+        //loginauthentication
         private async Task<AuthResponseDto> AuthenticateAsync(LoginDto dto, string? requiredRole = null)
         {
             var existingUser = await _userRepository.GetUserByEmailAsync(dto.Email);
