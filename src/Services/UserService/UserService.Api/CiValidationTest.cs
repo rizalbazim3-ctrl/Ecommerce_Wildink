@@ -2,6 +2,6 @@ public class CiValidationTest
 {
     public int Test()
     {
-        return "CI test";
+        return 1;
     }
 }
