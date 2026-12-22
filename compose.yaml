@@ -1,0 +1,42 @@
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: src/Services/UserService/UserService.Api/Dockerfile
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:
+      ConnectionStrings__DefaultString: ${USER_DB_CONNECTION}
+      JwtSettings__SecretKey: ${JWT_SECRET}
+    networks:
+      - wildink-network
+
+  product-service:
+    build:
+      context: .
+      dockerfile: src/Services/ProductService/ProductService.Api/Dockerfile
+    ports:
+      - "127.0.0.1:8082:8080"
+    environment:
+      ConnectionStrings__DefaultString: ${PRODUCT_DB_CONNECTION}
+      JwtSettings__SecretKey: ${JWT_SECRET}
+    networks:
+      - wildink-network
+
+  order-service:
+    build:
+      context: .
+      dockerfile: src/Services/OrderService/OrderService.Api/Dockerfile
+    ports:
+      - "127.0.0.1:8083:8080"
+    environment:
+      ConnectionStrings__DefaultString: ${ORDER_DB_CONNECTION}
+      JwtSettings__SecretKey: ${JWT_SECRET}
+      ServiceUrls__ProductService: http://product-service:8080/
+      ServiceUrls__UserService: http://user-service:8080/
+    networks:
+      - wildink-network
+
+networks:
+  wildink-network:
+    driver: bridge
