@@ -1,5 +1,8 @@
 ﻿using OrderService.Application.Dtos.Products;
+using OrderService.Application.Exceptions;
 using OrderService.Application.Interfaces.ExternalService;
+using Polly.CircuitBreaker;
+using Polly.Timeout;
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Json;
@@ -18,7 +21,9 @@ namespace OrderService.Infrastructure.ExternalService
 
             public async Task<List<ProductResponseDto>> GetProductsByIdsAsync(List<Guid> productIds)
             {
-                if(productIds == null || productIds.Count == 0)
+            try
+            {
+                if (productIds == null || productIds.Count == 0)
                 {
                     return new List<ProductResponseDto>();
                 }
@@ -27,7 +32,7 @@ namespace OrderService.Infrastructure.ExternalService
                 var query = string.Join("&",
                     productIds.Select(id => $"ids={id}"));
 
-                var response = await _httpClient.GetAsync(
+                using var response = await _httpClient.GetAsync(
                     $"api/ProductCart/by-ids?{query}");
 
                 response.EnsureSuccessStatusCode();
@@ -36,5 +41,22 @@ namespace OrderService.Infrastructure.ExternalService
 
                 return products ?? new List<ProductResponseDto>();
             }
+            catch (HttpRequestException ex) when (
+                ex.StatusCode == null || (int)ex.StatusCode >= 500)
+            {
+                throw new ExternalServiceException(
+                    "ProductService is unavailable.", ex);
+            }
+            catch (TimeoutRejectedException ex)
+            {
+                throw new ExternalServiceException(
+                    "ProductService request timed out.", ex);
+            }
+            catch (BrokenCircuitException ex)
+            {
+                throw new ExternalServiceException(
+                    "ProductService circuit is open.", ex);
+            }
+        }
     }
 }
