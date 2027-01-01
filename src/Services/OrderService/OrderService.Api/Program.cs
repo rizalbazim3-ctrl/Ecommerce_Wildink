@@ -94,6 +94,14 @@ builder.Services.AddHttpClient<IProductServiceClient, ProductServiceClient>(
     {
         client.BaseAddress = new Uri(
             builder.Configuration["ServiceUrls:ProductService"]!);
+    }).AddStandardResilienceHandler(options =>
+    {
+        options.Retry.MaxRetryAttempts = 2;
+        options.Retry.Delay = TimeSpan.FromSeconds(1);
+        options.Retry.DisableForUnsafeHttpMethods();
+
+        options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(5);
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(20);
     });
 
 builder.Services.AddHttpContextAccessor();
