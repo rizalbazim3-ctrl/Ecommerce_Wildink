@@ -16,6 +16,9 @@ namespace ProductService.Application.Mapping
             CreateMap<CreateProductDto, Product>();
             CreateMap<UpdateProductDto, Product>();
 
+            //admindashboard
+            CreateMap<Product, LowBookStockDto>();
+
 
             //Category
             CreateMap<Product, CategoryResponseDto>();

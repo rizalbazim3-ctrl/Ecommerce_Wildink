@@ -10,6 +10,9 @@ namespace UserService.Application.Interfaces.Services
     public interface IAuthService
     {
         Task RegisterAsync(RegisterDto dto);
-        Task<string> LoginAsync(LoginDto dto);
+        Task<AuthResponseDto> LoginAsync(LoginDto dto);
+        Task<AuthResponseDto> AdminLoginAsync(LoginDto dto);
+        Task<AuthResponseDto> RefreshTokenAsync(RefreshTokenRequestDto dto);
+        Task<bool> LogoutAsync(RefreshTokenRequestDto dto);
     }
 }

@@ -15,11 +15,14 @@ namespace UserService.Infrastructure.Persistence
         }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            modelBuilder.ApplyConfiguration(new UserConfiguration());
+
+            modelBuilder.ApplyConfigurationsFromAssembly(
+                typeof(UserDbContext).Assembly);
         } 
     }
 }

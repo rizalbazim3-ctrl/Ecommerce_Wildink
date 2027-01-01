@@ -13,3 +13,11 @@
 
 # Test results
 TestResults/
+# Local Postman files
+.postman/
+postman/
+
+# Environment variables
+.env
+.env.*
+!.env.example
