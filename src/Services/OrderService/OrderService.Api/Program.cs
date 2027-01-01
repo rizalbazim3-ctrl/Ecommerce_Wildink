@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using OrderService.Api.ExceptionHandlers;
 using OrderService.Application.Interfaces.ExternalService;
 using OrderService.Application.Interfaces.Repositories.CartRepository;
 using OrderService.Application.Interfaces.Repositories.OrderRepository;
@@ -92,6 +94,14 @@ builder.Services.AddHttpClient<IProductServiceClient, ProductServiceClient>(
     {
         client.BaseAddress = new Uri(
             builder.Configuration["ServiceUrls:ProductService"]!);
+    }).AddStandardResilienceHandler(options =>
+    {
+        options.Retry.MaxRetryAttempts = 2;
+        options.Retry.Delay = TimeSpan.FromSeconds(1);
+        options.Retry.DisableForUnsafeHttpMethods();
+
+        options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(5);
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(20);
     });
 
 builder.Services.AddHttpContextAccessor();
@@ -101,6 +111,15 @@ builder.Services.AddHttpClient<IUserServiceClient, UserServiceClient>(
     {
         client.BaseAddress = new Uri(
             builder.Configuration["ServiceUrls:UserService"]!);
+    }).AddStandardResilienceHandler(
+    options =>
+    {
+        options.Retry.MaxRetryAttempts = 2;
+        options.Retry.Delay = TimeSpan.FromSeconds(1);
+        options.Retry.DisableForUnsafeHttpMethods();
+
+        options.AttemptTimeout.Timeout = TimeSpan.FromSeconds(5);
+        options.TotalRequestTimeout.Timeout = TimeSpan.FromSeconds(20);
     });
 
 
@@ -120,7 +139,13 @@ builder.Services.AddAutoMapper(
     cfg => { },
     typeof(AdminOrderMapping).Assembly);
 
+//registering global exception handler
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
